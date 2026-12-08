@@ -1,8 +1,9 @@
 # local-config
 
 A monorepo of local LLM tooling: model management (`llama-swap`), a Flask/FastAPI
-model registry (`llm_manager`), a Nix build + formatting flake (`nix`), and a
-22-model metadata registry (`context-verification`). Also contains experimental
+model registry (`llm_manager`), a Nix flake (`flake.nix`) that builds the Python
+package and formats Nix/Python/YAML, and a 22-model metadata registry
+(`context-verification`). Also contains experimental
 subfolders (`other_experiments/`) and a removed project (`billion-context/` — see
 note below).
 
@@ -11,8 +12,9 @@ note below).
 1. **Start here:** this file.
 1. **Then:** `README.md` — system overview + quick start.
 1. **Then:** `docs/README.md` — documentation index (7 files, progressive disclosure).
-1. **Then:** the subfolder you care about (`llama-swap/`, `llm_manager/`, `nix/`,
-   `context-verification/`, or `other_experiments/`).
+1. **Then:** the subfolder you care about (`llama-swap/`, `llm_manager/`,
+   `context-verification/`, or `other_experiments/`); the Nix build is
+   `flake.nix`.
 
 ## Repo layout
 
@@ -20,7 +22,7 @@ note below).
 |------|-----------|
 | `llama-swap/` | Model config (6 models) + benchmarks |
 | `llm_manager/` | Python package: registry, hardware-aware profiles, Flask web UI + FastAPI docs |
-| `nix/` | treefmt-nix + blueprint flake (x86_64-linux only) |
+| `flake.nix` | Self-contained Nix flake: builds the Python package (uv2nix), dev shell, formatting (x86_64-linux only) |
 | `context-verification/` | 22 model JSON metadata (source of truth for the model registry) |
 | `other_experiments/` | Experimental: inferhost, llamastash. **Hardcoded absolute paths. Not portable.** |
 | `billion-context/` | **Removed from git.** See note below. |
@@ -32,11 +34,12 @@ note below).
 ## Build / dev / check (x86_64-linux only)
 
 ```bash
-nix flake show        # show outputs
-nix flake check       # CI gate
-nix fmt               # format (treefmt-nix: ruff, nixfmt, yamlfmt, etc.)
-nix build .#packages.x86_64-linux.local-config   # build Python package
-nix develop .#default # enter dev shell
+nix flake show            # show outputs
+nix flake check           # evaluate flake outputs/checks
+nix fmt                   # format (nixfmt + ruff format + yamlfmt)
+nix run .#nix-fmt-check   # verify formatting (CI gate)
+nix build .#default       # build Python package
+nix develop .#default     # enter dev shell
 ```
 
 ## Python (inside nix develop or your own venv)
@@ -55,7 +58,7 @@ uv run ruff format --check
 - `context-verification/*.json` — per-model verification metadata (22 models)
 - `llm_manager/loader.py` — model discovery pipeline (JSON metadata + config.yaml + on-disk scan)
 - `llm_manager/configurator.py` — hardware-aware profile generation
-- `flake.nix` + `nix/` — Nix packaging and formatting
+- `flake.nix` + `pyproject.toml`/`uv.lock` — Nix packaging, dev shell, and formatting
 
 ## Hardpaths note
 

@@ -30,7 +30,7 @@ leveraging NVIDIA RTX 5070 Max-Q GPU for optimal inference performance.
 ### `/nix-check` - Run Nix Health Check
 
 ```bash
-nix flake show && nix flake check && nix fmt --check
+nix flake show && nix flake check && nix run .#nix-fmt-check
 ```
 
 **Purpose:** Verify the Nix flake is healthy (must succeed before committing).
@@ -91,7 +91,7 @@ generic, platform-neutral repo documentation.
 ### Build
 
 ```bash
-nix build .#packages.x86_64-linux.local-config
+nix build .#default
 ```
 
 ### Develop Shell
@@ -180,19 +180,14 @@ curl -X POST http://127.0.0.1:10001/v1/models \
 | File | Purpose |
 |------|---------|
 | llama-swap/config.yaml | llama-swap model definitions (6 models) |
-| flake.nix | Nix flake (x86_64-linux only) |
-| pyproject.toml | Python project metadata (uv) |
-| nix/treefmt.nix | treefmt-nix formatter declaration |
-| nix/formatter.nix | treefmt-nix bridge |
-| nix/pyproject.nix | buildPythonPackage builder |
-| nix/packages/default.nix | blueprint packages output |
-| nix/devshells/default.nix | blueprint devShells output |
-| nix/checks/pre-commit-check.nix | pre-commit check wired to treefmt |
+| flake.nix | Nix flake: builds the package, dev shell, and formatting (x86_64-linux only) |
+| pyproject.toml | Python project metadata (uv) + Ruff config |
+| uv.lock | Python dependency lock consumed by uv2nix |
 | .agents/config.json | Machine-readable project authority |
 
 ## Core Rules
 
-1. **Always run `nix flake show`, `nix flake check`, and `nix fmt` before declaring work complete.**
+1. **Always run `nix flake show`, `nix flake check`, `nix fmt`, and `nix run .#nix-fmt-check` before declaring work complete.**
 1. **Never commit secrets** — replace API keys, tokens, and credentials with `[REDACTED]`.
 1. **Keep Python code PEP 8** — Ruff rules are centralized in pyproject.toml.
 1. **Platforms:** x86_64-linux only. No cross-compilation.

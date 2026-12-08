@@ -13,13 +13,19 @@ dependencies = [
     "sqlalchemy>=2.1.6",
 ]
 
-[project.scripts]
-check-md-links = "scripts.check_md_links:main"
-
 [build-system]
 requires = ["uv_build>=0.13.0,<0.14.0"]
 build-backend = "uv_build"
 
+[tool.uv.build-backend]
+# The package lives at `llm_manager/` at the repository root.
+module-name = "llm_manager"
+module-root = "."
+
+[tool.uv]
+# llama-cpp-python ships an sdist and builds with scikit-build-core; uv2nix
+# needs this declared so its build environment includes the build backend.
+extra-build-dependencies = { llama-cpp-python = ["scikit-build-core"] }
 
 [tool.ruff.lint]
 select = ["B", "D3", "E", "F"]

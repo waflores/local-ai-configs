@@ -13,7 +13,7 @@ This repo is a monorepo of four subprojects. Read in this order:
 1. The subfolder you need:
    - `llama-swap/` — model config + benchmarks
    - `llm_manager/` — Python package: architecture, web UI, tests
-   - `nix/` — Nix flake + formatting
+   - `flake.nix` / `pyproject.toml` — Nix build, dev shell, and formatting
    - `context-verification/` — 22 model JSON metadata
    - `other_experiments/` — experimental, non-portable (hardcoded paths)
 
@@ -21,7 +21,7 @@ This repo is a monorepo of four subprojects. Read in this order:
 
 | Doc | Purpose |
 |-----|---------|
-| [nix-formatting.md](nix-formatting.md) | treefmt-nix formatter infrastructure (`nix fmt`, Ruff rules) |
+| [nix-formatting.md](nix-formatting.md) | Nix flake, package build, and formatting (`nix fmt`, uv2nix) |
 | [monorepo.md](monorepo.md) | Repository layout and phase plan |
 | [inference-tuning.md](inference-tuning.md) | Hardware-aware context tuning, OOM prevention |
 | [llama-swap.md](llama-swap.md) | llama-swap config, API, model inventory, performance |

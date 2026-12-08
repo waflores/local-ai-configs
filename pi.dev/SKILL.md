@@ -29,7 +29,7 @@ repo, pi.dev is configured to:
 ```bash
 nix flake show        # show outputs
 nix flake check       # CI gate
-nix fmt               # format (treefmt-nix: ruff, nixfmt, yamlfmt, etc.)
+nix fmt               # format (nixfmt + ruff format + yamlfmt)
 nix develop .#default # enter dev shell
 ```
 
@@ -39,7 +39,7 @@ nix develop .#default # enter dev shell
 - `context-verification/*.json` — per-model verification metadata
 - `llm_manager/loader.py` — model discovery pipeline
 - `llm_manager/configurator.py` — hardware-aware profile generation
-- `flake.nix` + `nix/` — Nix packaging and formatting
+- `flake.nix` — Nix packaging, dev shell, and formatting
 
 ## Agent-specific docs
 

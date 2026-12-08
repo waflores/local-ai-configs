@@ -14,7 +14,8 @@ local-config/
 ├── llama-swap/               # Model config + benchmark scripts
 ├── llm_manager/              # Python package: registry, hardware, profiles, web UI
 ├── context-verification/     # 22 model JSON metadata files (source of truth)
-├── nix/                      # treefmt-nix + blueprint flake (x86_64-linux only)
+├── flake.nix / pyproject.toml  # Nix build, dev shell, and Ruff configuration
+├── uv.lock                     # Python lockfile
 ├── .agents/                  # Agent intent layer (config.json, README, agents/)
 ├── docs/                     # Documentation (progressive disclosure)
 ├── other_experiments/        # Experimental: inferhost, llamastash. NOT portable.
@@ -24,7 +25,7 @@ local-config/
 
 ## Rules
 
-- **Core stack** (llama-swap, llm_manager, nix, context-verification, .agents, docs) gets
+- **Core stack** (llama-swap, llm_manager, the Nix flake, context-verification, .agents, docs) gets
   first-class docs and review.
 - **`other_experiments/`** is experimental and not portable (hardcoded absolute paths).
   Treat it as throwaway; do not rely on it in docs or CI.

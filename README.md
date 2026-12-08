@@ -28,28 +28,46 @@ read in this order:
 1. `docs/monorepo.md` — directory layout + phase plan
    - `llama-swap/` — model config (6 models) + benchmarks
    - `llm_manager/` — Python package: registry, hardware, profiles, web UI
-   - `nix/` — Nix flake + formatting
+   - `flake.nix` / `pyproject.toml` — Nix package build, dev shell, formatting
    - `context-verification/` — 22 model JSON metadata (source of truth)
    - `other_experiments/` — experimental, non-portable
 
 ## Quick start
 
 ```bash
-# 1. Enter the dev shell (includes uv + the Python package built by Nix)
+# 1. Build the Python package with Nix
+nix build .#default
+
+# 2. Enter the dev shell (uv, Python, ruff, nixfmt, yamlfmt, pre-commit)
 nix develop .#default
 
-# 2. Start llama-swap (listens on 127.0.0.1:10001)
+# 3. Start llama-swap (listens on 127.0.0.1:10001)
 /home/waflores/bin/llama-swap \
   --config llama-swap/config.yaml \
   --listen 127.0.0.1:10001
 
-# 3. Health check
+# 4. Health check
 curl http://127.0.0.1:10001/health
 
-# 4. Start the web app (Flask, port 5000)
+# 5. Start the web app (Flask, port 5000)
 uv run python -m llm_manager.webapp
 # Open http://127.0.0.1:5000/
 ```
+
+## Nix
+
+```bash
+nix build .#default          # build the Python package
+nix develop .#default        # enter the dev shell
+nix fmt                      # format Nix, Python, and YAML
+nix run .#nix-fmt-check      # verify formatting (CI gate)
+nix flake check              # evaluate the flake outputs and checks
+nix flake show               # show flake outputs
+```
+
+`nix fmt` formats `.nix`, `.py`, and `.yaml`/`.yml` files. `nix fmt --check` is
+not supported by the Nix version in use, so use `nix run .#nix-fmt-check` as the
+check gate.
 
 ### Env vars for path adaptation
 
@@ -74,11 +92,11 @@ uv run python -m llm_manager.webapp
 local-config/
 ├── llama-swap/               # Model config (config.yaml: 6 models) + benchmarks
 ├── llm_manager/              # Flask package: registry, hardware, profiles, web UI
-├── nix/                      # treefmt-nix formatter infra + blueprint flake
+├── flake.nix / pyproject.toml  # Nix build, dev shell, and Ruff configuration
+├── uv.lock                     # Python lockfile
 ├── context-verification/     # 22 JSON verification metadata files (source of truth)
 ├── .agents/                  # Agent intent layer (config.json, README.md, agents/)
 ├── docs/                     # Layered documentation
-├── flake.nix / pyproject.toml  # Build definitions
 ├── other_experiments/        # Experimental: inferhost, llamastash. NOT portable.
 └── billion-context/          # Removed from git.
 ```
@@ -94,6 +112,6 @@ For anything else, read the sub-docs in this order:
 
 1. [llama-swap/README.md](llama-swap/README.md) — what llama-swap is, its API, 6-model config inventory
 1. [docs/README.md](docs/README.md) — overview of the documentation set and where to look
-1. [docs/nix-formatting.md](docs/nix-formatting.md) — the Nix formatter infrastructure
+1. [docs/nix-formatting.md](docs/nix-formatting.md) — the Nix flake, package build, and formatting
 1. [docs/monorepo.md](docs/monorepo.md) — how the repo is organized (and why)
 1. [llm_manager/](docs/llm_manager.md) — the Python package: architecture, discovery, profiling

@@ -11,17 +11,13 @@ Use this to navigate the repository without reading everything.
 | `llama-swap/run_benchmarks.py` | Benchmark harness — placeholder to be retired or replaced |
 | `llama-swap/run_llama_bench.sh` | Shell wrapper around benchmarks — not a real pipeline |
 | `llm_manager/` | Python package: registry, hardware, profiles, web UI, tests |
-| `nix/treefmt.nix` | treefmt-nix module: declares formatters |
-| `nix/formatter.nix` | Bridge: extracts the treefmt wrapper binary |
-| `nix/packages/default.nix` | Blueprint packages output |
-| `nix/devshells/default.nix` | Blueprint devShell output |
-| `nix/checks/pre-commit-check.nix` | Pre-commit check wired to treefmt |
+| `flake.nix` | Single Nix flake: builds the package (uv2nix), dev shell, and formatting (x86_64-linux only) |
+| `pyproject.toml` | Python metadata, `uv_build` config, and Ruff config |
+| `uv.lock` | Python dependency lock consumed by uv2nix |
 | `context-verification/*.json` | Source-of-truth model metadata (22 files) |
 | `.agents/config.json` | Machine-readable project authority |
 | `.agents/README.md` | Intent layer |
 | `.agents/agents/*.md` | Agent instructions (PROJECT-CONTRACT, etc.) |
-| `flake.nix` | Single flake entry point (x86_64-linux only) |
-| `pyproject.toml` | Python metadata (uv) + Ruff config |
 
 ## Domain map
 
@@ -33,7 +29,7 @@ Use this to navigate the repository without reading everything.
 | Profiles | `llm_manager/configurator.py`, `models.py`, `config_store.py` | How configs are generated, persisted, exported |
 | Web UI | `llm_manager/webapp.py`, `templates/` | What the user sees and does |
 | API docs | `llm_manager/api_docs.py` | The FastAPI OpenAPI spec |
-| Nix packaging | `nix/*.nix`, `flake.nix` | Reproducible build, dev shell, formatting |
+| Nix packaging | `flake.nix`, `pyproject.toml`, `uv.lock` | Reproducible build, dev shell, formatting |
 | Model registry | `llama-swap/config.yaml` (6 models) + `context-verification/*.json` (22 source-of-truth files) |
 | Model discovery | `llm_manager/loader.py`, `llm_manager/model_paths.py` | How paths are resolved at runtime |
 | Benchmarking | `llama-swap/run_benchmarks.py`, `run_llama_bench.sh` | Performance measurement — placeholder/wrapper, see note below |

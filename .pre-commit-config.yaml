@@ -1,11 +1,12 @@
 # pre-commit hooks for local-ai-configs
-# These run outside the Nix flake (which uses git-hooks.nix).
+# `nix run .#nix-fmt-check` uses the Nix-pinned formatter versions; the Ruff
+# hooks use the project's uv environment.
 repos:
   - repo: local
     hooks:
-      - id: nixfmt
-        name: Nix format
-        entry: nix fmt
+      - id: nix-fmt-check
+        name: Nix/Python/YAML format check
+        entry: nix run .#nix-fmt-check
         language: system
         pass_filenames: false
       - id: ruff
@@ -14,7 +15,7 @@ repos:
         language: system
         pass_filenames: false
       - id: ruff-format
-        name: Ruff format
+        name: Ruff format check
         entry: uv run ruff format --check
         language: system
         pass_filenames: false

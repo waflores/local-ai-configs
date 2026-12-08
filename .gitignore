@@ -18,8 +18,6 @@ ruff_cache/
 result
 result-*
 
-# git-hooks.nix
-
 
 # HerMES scratch
 .hermes/cache/
