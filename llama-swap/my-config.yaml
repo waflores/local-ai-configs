@@ -192,6 +192,18 @@ models:
       reasoning: on
     name: Qwen3.5 9B
     tools: true
+  Qwen3.5-4B-3D-Coder:
+    cmd: "${cmdPrefix} --no-webui --port ${PORT} --models-dir ${models_directory} --model /home/waflores/.cache/huggingface/hub/models--ccore--Qwen3.5-4B-3D-Coder/snapshots/4b9f05f3a0382725b679c5e32a338b88acaf0064/Qwen3.5-4B-3D-Coder-Q4_K_M.gguf --n-gpu-layers ${nGpuLayers} --threads ${threads} --flash-attn ${flashAttn} --jinja --tools ${tools} --device ${device} --ctx-size ${ctxSize} --n-predict ${nPredict} --context-shift --reasoning ${reasoning} --reasoning-format ${reasoningFormat} --reasoning-budget ${reasoningBudget} --cache-ram ${cacheRamSpillover} --temp ${temp} --top-k ${top_k} --top-p ${top_p} --min-p ${min_p} --mmproj /home/waflores/.cache/huggingface/hub/models--ccore--Qwen3.5-4B-3D-Coder/snapshots/4b9f05f3a0382725b679c5e32a338b88acaf0064/mmproj-Qwen3.5-4B-BF16.gguf"
+    env:
+      - GGML_CUDA_ENABLE_UNIFIED_MEMORY=1
+    macros:
+      ctxSize: '102400'
+      min_p: '0'
+      temp: '0.7'
+      top_k: '40'
+      top_p: '0.9'
+    name: Qwen3.5 4B 3D Coder
+    tools: true
   Bonsai-27B-GGUF:
     cmd: "${prismmlcmdPrefix} --no-webui --port ${PORT} --models-dir ${models_directory} --model ${models_directory}/Bonsai-27B-GGUF/Bonsai-27B-Q1_0.gguf --n-gpu-layers ${nGpuLayers} --threads ${threads} --flash-attn ${flashAttn} --jinja --tools ${tools} --device ${device} --ctx-size ${ctxSize} --n-predict ${nPredict} --context-shift --reasoning ${reasoning} --reasoning-format ${reasoningFormat} --reasoning-budget ${reasoningBudget} --cache-ram ${cacheRamSpillover} --temp ${temp} --top-k ${top_k} --top-p ${top_p} --min-p ${min_p} --mmproj ${models_directory}/Bonsai-27B-GGUF/mmproj-Bonsai-27B-BF16.gguf"
     env:
